@@ -1,0 +1,44 @@
+📘 ROCKS0-KERNEL-MVP-UI — Phase I Summary
+Reference ID: ROCKS0-KERNEL-MVP-UI-0818-PHASE1
+
+Objective: bootstrap the host-side tool with a clean, modular scaffold.
+
+What was achieved:
+- Created a Python project with editable install (`rocks0tool` command now works).
+- Dependencies locked via requirements.txt.
+- setup.sh builds .venv, installs deps, and runs tests.
+- CLI (rocks0tool) initializes projects with --project --kernel-tag --git options.
+- Creates projects/<project>/ with standard structure:
+  • logs/ — build + error logs
+  • state/ — runtime metadata
+  • workspace/ — sources/artifacts/temp files
+  • project.yaml — configuration
+- Confirmed working Rich TUI panel output on init.
+- Unit test (tests/test_scaffold.py) validates scaffold creation.
+- Supporting files (pyproject.toml, setup.cfg, README.md) make the package pip-installable.
+
+File manifest:
+host_tool/
+  __init__.py
+  main.py                # CLI entrypoint
+  core/
+    config.py            # Pydantic ProjectConfig
+    fs.py                # Filesystem scaffold
+  plugins/
+    __init__.py
+tests/
+  test_scaffold.py       # pytest validation
+requirements.txt
+pyproject.toml
+setup.cfg
+setup.sh
+README.md
+
+Validation:
+- CLI panel matched the expected output format.
+- project.yaml content correct.
+- Tarball rocks0_kernel_mvp_ui_phase1.tar.gz preserves structure.
+
+Next (Phase II):
+- Plugin loader (discoverable modules in host_tool/plugins/).
+- Rich TUI header & logging system for consistent UX.

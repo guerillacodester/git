@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "git": true,
+    "make": true,
+    "gcc-aarch64-linux-gnu": false,
+    "bc": true,
+    "bison": true,
+    "flex": true,
+    "dtc": true,
+    "xz": true,
+    "file": true,
+    "tar": true,
+    "cpio": true,
+    "kmod": true,
+    "disk_free_gb>=15": true
+  },
+  "disk_gb_free": 177.07,
+  "ok": false,
+  "recommend": [
+    "sudo apt-get update",
+    "sudo apt-get install -y gcc-aarch64-linux-gnu bc bison flex libssl-dev libelf-dev kmod cpio tar xz-utils file build-essential device-tree-compiler git make"
+  ],
+  "prepared_at": "2025-08-18T21:27:18Z"
+}

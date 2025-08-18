@@ -22,7 +22,7 @@ build/
 
 # Local tooling & logs
 *.log
-*.tar.gz
+#*.tar.gz
 *.zip
 
 # Project runtime outputs (scaffolded projects & logs)

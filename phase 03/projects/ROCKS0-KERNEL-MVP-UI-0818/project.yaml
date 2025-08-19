@@ -1,7 +1,0 @@
-project_name: ROCKS0-KERNEL-MVP-UI-0818
-kernel_tag: 6.1.68-20-stable
-git_repo: https://github.com/radxa-repo/bsp.git
-folders:
-- logs
-- state
-- workspace

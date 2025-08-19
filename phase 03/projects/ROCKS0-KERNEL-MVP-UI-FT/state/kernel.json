@@ -1,0 +1,10 @@
+{
+  "remote_url": "https://github.com/radxa/kernel.git",
+  "checkout": null,
+  "commit": null,
+  "fetched_at": "2025-08-19T00:38:37Z",
+  "dry_run": false,
+  "status": "running",
+  "log_file": "logs/fetch_20250819_003837.log",
+  "error": null
+}

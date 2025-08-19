@@ -1,4 +1,7 @@
+# host_tool/main.py
 from pathlib import Path
+from typing import Optional, List
+
 import typer
 from rich.console import Console
 from rich.panel import Panel
@@ -10,19 +13,23 @@ from host_tool.core.plugins import discover_plugins
 from host_tool.core.logging import setup_logging
 from host_tool.ui.header import render_header
 
-# Create the Typer app
 app = typer.Typer(help="ROCKS0-KERNEL-MVP-UI host tool")
 console = Console()
 
 @app.command("init")
 def init(
     project: str = typer.Option(..., "--project", "-p", help="Project name"),
-    kernel_tag: str = typer.Option(..., "--kernel-tag", "-k", help="Kernel tag (e.g., 6.1.68-20-stable)"),
     git_repo: str = typer.Option(..., "--git", "-g", help="Kernel git repository URL"),
+    kernel_tag: Optional[str] = typer.Option(
+        None, "--kernel-tag", "-k", help="Optional kernel tag/branch (KVER)"
+    ),
     base_dir: Path = typer.Option(Path("projects"), "--base-dir", help="Base projects directory"),
 ):
-    """Initialize a new project scaffold and write projects/<project>/project.yaml."""
-    cfg = ProjectConfig(project_name=project, kernel_tag=kernel_tag, git_repo=git_repo)
+    """
+    Initialize a new project scaffold and write projects/<project>/project.yaml.
+    Note: kernel_tag is optional; KVER is derived later from built artifacts.
+    """
+    cfg = ProjectConfig(project_name=project, git_repo=git_repo, kernel_tag=kernel_tag)
     project_root = create_project_scaffold(cfg, base_dir=base_dir)
     console.print(Panel.fit(
         f"[bold green]Project initialized[/bold green]\n"
@@ -33,11 +40,14 @@ def init(
 
 @app.command("run")
 def run(
-    project: str = typer.Option(..., "--project", "-p", help="Existing project name"),
-    plugins: list[str] = typer.Option(..., "--plugin", "-P", help="Plugin(s) to run in order"),
+    project: str = typer.Option(..., "--project", "-p", help="Project name"),
+    plugins: List[str] = typer.Option(..., "--plugin", "-P", help="Plugin name(s) to run", show_default=False),
+    base_dir: Path = typer.Option(Path("projects"), "--base-dir", help="Base projects directory"),
 ):
-    """Execute one or more plugins inside an existing project."""
-    project_root = Path("projects") / project
+    """
+    Execute one or more plugins inside an existing project.
+    """
+    project_root = base_dir / project
     cfg_data = yaml.safe_load((project_root / "project.yaml").read_text())
     cfg = ProjectConfig(**cfg_data)
 
@@ -59,9 +69,8 @@ def run(
         }
         plugin.run(ctx)
 
-# --- Compatibility wrapper for console_scripts entry point (host_tool.main:main)
+# console_scripts entry point target
 def main():
-    """Entry point for console_scripts (rocks0tool)."""
     app()
 
 if __name__ == "__main__":

@@ -1,6 +1,9 @@
-from pydantic import BaseModel, Field
+from dataclasses import dataclass, field
+from typing import Optional, List
 
-class ProjectConfig(BaseModel):
-    project_name: str = Field(..., min_length=1)
-    kernel_tag: str = Field(..., min_length=1)
-    git_repo: str = Field(..., min_length=1)  # keep as str; may be local path or URL
+@dataclass
+class ProjectConfig:
+    project_name: str
+    git_repo: str
+    kernel_tag: Optional[str] = None   # optional; may be discovered post-build
+    folders: List[str] = field(default_factory=lambda: ["logs", "state", "workspace"])

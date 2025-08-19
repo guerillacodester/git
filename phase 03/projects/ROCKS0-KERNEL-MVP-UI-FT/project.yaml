@@ -1,0 +1,7 @@
+project_name: ROCKS0-KERNEL-MVP-UI-FT
+kernel_tag: null
+git_repo: https://github.com/radxa/kernel.git
+folders:
+- logs
+- state
+- workspace

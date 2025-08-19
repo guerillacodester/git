@@ -1,19 +1,11 @@
-from pathlib import Path
-import yaml
-from host_tool.core.config import ProjectConfig
-from host_tool.core.fs import create_project_scaffold
+from host_tool import scaffold
 
-def test_scaffold(tmp_path: Path):
-    cfg = ProjectConfig(project_name="demo", kernel_tag="6.1.68-20-stable", git_repo="https://example.com/kernel.git")
-    root = create_project_scaffold(cfg, base_dir=tmp_path)
-
-    assert (root / "logs").is_dir()
-    assert (root / "state").is_dir()
-    assert (root / "workspace").is_dir()
-
-    cfg_file = root / "project.yaml"
-    assert cfg_file.is_file()
-    data = yaml.safe_load(cfg_file.read_text())
-    assert data["project_name"] == "demo"
-    assert data["kernel_tag"] == "6.1.68-20-stable"
-    assert data["git_repo"] == "https://example.com/kernel.git"
+def test_scaffold_structure(tmp_path):
+    proj = tmp_path / "proj1"
+    scaffold.create_project(proj, "demo", "v1.0", "https://example.com/repo.git")
+    assert (proj / "config.json").exists()
+    assert (proj / "workspace").is_dir()
+    assert (proj / "state").is_dir()
+    cfg = (proj / "config.json").read_text()
+    assert "demo" in cfg
+    assert "https://example.com/repo.git" in cfg

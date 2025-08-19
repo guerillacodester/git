@@ -38,3 +38,11 @@ Thumbs.db
 # Coverage (if added later)
 .coverage
 htmlcov/
+phase 03/projects/MYPROJECT/project.yaml
+phase 03/projects/MYPROJECT/state/build_mode.json
+phase 03/projects/ROCKS0-MEDIUM/state/build_mode.json
+phase 03/projects/ROCKS0-MEDIUM/state/kernel.json
+phase 03/projects/ROCKS0-TEST/project.yaml
+phase 03/projects/ROCKS0-TEST/state/build_mode.json
+phase 03/projects/ROCKS0-TEST/state/kernel.json
+phase 03/projects/ROCKS0-TEST/workspace/kernel

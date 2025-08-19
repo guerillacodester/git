@@ -1,7 +1,0 @@
-project_name: ROCKS0-KERNEL-MVP-UI-TEST
-kernel_tag: ''
-git_repo: https://github.com/octocat/Hello-World.git
-folders:
-- logs
-- state
-- workspace

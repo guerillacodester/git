@@ -1,9 +1,0 @@
-{
-  "dry_run": true,
-  "strategy": "upstream",
-  "started_at": "2025-08-19T09:25:23Z",
-  "ended_at": "2025-08-19T09:25:23Z",
-  "duration_sec": 0.0,
-  "exit_code": 0,
-  "artifacts": []
-}

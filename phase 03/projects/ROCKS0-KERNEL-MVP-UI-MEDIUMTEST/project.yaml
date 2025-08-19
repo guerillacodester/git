@@ -1,0 +1,7 @@
+project_name: ROCKS0-KERNEL-MVP-UI-MEDIUMTEST
+kernel_tag: ''
+git_repo: https://github.com/git/git.git
+folders:
+- logs
+- state
+- workspace

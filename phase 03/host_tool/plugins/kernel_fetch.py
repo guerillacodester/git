@@ -98,12 +98,14 @@ def _git_env_noninteractive() -> dict:
 
 def _ensure_clean_or_valid_repo(kernel_dir: Path) -> None:
     """
-    If .git exists but it's not a real repo (e.g., leftover from dry-run),
-    wipe it so we can reclone cleanly.
+    Ensure target path is suitable for cloning:
+      - If it does not exist  -> OK
+      - If it's a valid repo  -> OK
+      - If it exists but is NOT a repo (incl. empty dir) -> remove it
+    This prevents 'destination path exists' clone failures.
     """
-    if (kernel_dir / ".git").exists() and not _is_git_repo(kernel_dir):
+    if kernel_dir.exists() and not _is_git_repo(kernel_dir):
         shutil.rmtree(kernel_dir, ignore_errors=True)
-        kernel_dir.mkdir(parents=True, exist_ok=True)
 
 
 def _remove_non_origin_remotes(kernel_dir: Path, env: dict, logf) -> None:
@@ -314,8 +316,8 @@ class KernelFetchPlugin:
         kernel_dir = ws / "kernel"
         logs_dir.mkdir(parents=True, exist_ok=True)
         state_dir.mkdir(parents=True, exist_ok=True)
+        # ensure ONLY the parent exists; do NOT pre-create kernel_dir before clone
         ws.mkdir(parents=True, exist_ok=True)
-        kernel_dir.mkdir(parents=True, exist_ok=True)
 
         dry = _load_build_mode(project_root)
 
@@ -368,7 +370,7 @@ class KernelFetchPlugin:
                 # If a specific checkout was requested and clone failed, try tarball fallback
                 if not ok and checkout:
                     ok = _try_tarball_fallback(kernel_dir, repo, checkout, logf)
-        except Exception as e:
+        except Exception:
             ok = False
             # fall through to failure
 

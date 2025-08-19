@@ -1,0 +1,39 @@
+0) Set variables
+export PHASE_DIR=~/radxa/radxatool/"phase 03"
+export PROJ="ROCKS0-KERNEL-MVP-UI-0818-PHASE3"
+export REPO="https://github.com/radxa/kernel.git"
+export TAG="6.1.68-20-stable"
+
+1) Clean env and install package
+cd "$PHASE_DIR"
+deactivate 2>/dev/null || true
+rm -rf .venv build dist *.egg-info .pytest_cache
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+pip install -e .
+
+2) Run all tests
+pytest -q
+
+3) Initialize a fresh project
+python -m host_tool.main init \
+  --project "$PROJ" \
+  --kernel-tag "$TAG" \
+  --git "$REPO"
+
+4) Run full plugin chain (env → fetch → prepare → build)
+python -m host_tool.main run \
+  -p "$PROJ" \
+  -P env.check \
+  -P kernel.fetch \
+  -P kernel.prepare \
+  -P kernel.build.debs
+
+5) (Optional) ensure full git history and confirm ref
+git -C "projects/$PROJ/workspace/kernel" fetch --unshallow --tags || true
+git -C "projects/$PROJ/workspace/kernel" checkout "$TAG"
+git -C "projects/$PROJ/workspace/kernel" remote -v
+git -C "projects/$PROJ/workspace/kernel" describe --tags --always
+git -C "projects/$PROJ/workspace/kernel" rev-parse --short HEAD

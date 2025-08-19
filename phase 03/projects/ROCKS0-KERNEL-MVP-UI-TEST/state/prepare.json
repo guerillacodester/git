@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "git": true,
+    "make": true,
+    "gcc-aarch64": true,
+    "bc": true,
+    "bison": true,
+    "flex": true,
+    "dtc": true,
+    "xz": true,
+    "file": true,
+    "tar": true,
+    "cpio": true,
+    "kmod": true,
+    "disk_free_gb>=15": true
+  },
+  "disk_gb_free": 164.53,
+  "ok": true,
+  "recommend": [],
+  "prepared_at": "2025-08-19T09:25:23Z"
+}

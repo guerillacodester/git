@@ -1,0 +1,10 @@
+{
+  "remote_url": "https://github.com/git/git.git",
+  "checkout": "",
+  "commit": "c44beea485f0f2feaf460e2ac87fdd5608d63cf0",
+  "fetched_at": "2025-08-19T09:32:56Z",
+  "dry_run": false,
+  "status": "ready",
+  "log_file": "logs/fetch_20250819_093256.log",
+  "error": null
+}

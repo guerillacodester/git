@@ -48,7 +48,7 @@ pytest -q tests/test_plugins.py
 
 ## 3. Run CLI Plugins
 ```bash
-rocks0tool run -p ROCKS0-KERNEL-MVP-UI-0818 -P env.check -P hello.world
+rocktool run -p ROCKS0-KERNEL-MVP-UI-0818 -P env.check -P hello.world
 ```
 
 **Expected Output:**
@@ -86,7 +86,7 @@ pip install -e .
 
 ## ✅ Success Criteria
 - Unit tests pass.
-- CLI `rocks0tool run` produces Rich header, environment check, and HelloWorld output.
+- CLI `rocktool run` produces Rich header, environment check, and HelloWorld output.
 - Artifacts created in `projects/<name>/state/` and `projects/<name>/logs/`.
 
 ---

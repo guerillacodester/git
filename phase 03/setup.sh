@@ -49,7 +49,7 @@ fi
 ok "Environment ready. Activate with: source .venv/bin/activate"
 echo
 echo "Next you can run:"
-echo "  rocks0tool init \\"
+echo "  rocktool init \\"
 echo "    --project ROCKS0-KERNEL-MVP-UI-0818 \\"
 echo "    --kernel-tag 6.1.68-20-stable \\"
 echo "    --git https://github.com/radxa/kernel.git"

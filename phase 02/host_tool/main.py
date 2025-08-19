@@ -61,7 +61,7 @@ def run(
 
 # --- Compatibility wrapper for console_scripts entry point (host_tool.main:main)
 def main():
-    """Entry point for console_scripts (rocks0tool)."""
+    """Entry point for console_scripts (rocktool)."""
     app()
 
 if __name__ == "__main__":

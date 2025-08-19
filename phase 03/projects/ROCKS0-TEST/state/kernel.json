@@ -1,0 +1,10 @@
+{
+  "remote_url": "https://github.com/octocat/Hello-World.git",
+  "checkout": "",
+  "commit": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+  "fetched_at": "2025-08-19T10:40:10Z",
+  "dry_run": false,
+  "status": "ready",
+  "log_file": "logs/fetch_20250819_104010.log",
+  "error": null
+}

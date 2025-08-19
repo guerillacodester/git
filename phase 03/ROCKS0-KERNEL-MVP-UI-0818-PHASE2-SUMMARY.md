@@ -18,7 +18,7 @@
 - Discovery via `host_tool/core/plugins.py`.
 - Execution via new CLI command:  
   ```bash
-  rocks0tool run --project <name> --plugin env.check --plugin hello.world
+  rocktool run --project <name> --plugin env.check --plugin hello.world
   ```
 
 ### TUI Header
@@ -45,7 +45,7 @@
 
 ### CLI Smoke Test
 ```bash
-rocks0tool run -p ROCKS0-KERNEL-MVP-UI-0818 -P env.check -P hello.world
+rocktool run -p ROCKS0-KERNEL-MVP-UI-0818 -P env.check -P hello.world
 ```
 **Expected:**
 - Rich header panel appears.

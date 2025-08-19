@@ -20,4 +20,4 @@ dependencies = [
 
 [project.scripts]
 rocktool = "host_tool.main:main"
-# rocks0tool = "host_tool.main:main"
+# rocktool = "host_tool.main:main"

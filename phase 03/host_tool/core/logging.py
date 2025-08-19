@@ -9,7 +9,7 @@ def setup_logging(project_root: Path):
     log_dir.mkdir(parents=True, exist_ok=True)
     log_file = log_dir / f"{datetime.now():%Y%m%d}_{session_id}.log"
 
-    logger = logging.getLogger("rocks0tool")
+    logger = logging.getLogger("rocktool")
     logger.setLevel(logging.DEBUG)
     logger.handlers.clear()
 

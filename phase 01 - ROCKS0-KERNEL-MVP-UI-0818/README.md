@@ -9,7 +9,7 @@
 This step lays the **foundation** of the host-side tool:
 
 - Boots a Python environment with required dependencies.
-- Installs a CLI (`rocks0tool`) to create a new project scaffold.
+- Installs a CLI (`rocktool`) to create a new project scaffold.
 - Writes a `project.yaml` capturing `project_name`, `kernel_tag`, and `git_repo`.
 - Prepares standard folders for later phases:
   - `logs/` — build/error logs
@@ -80,7 +80,7 @@ This will:
 
 ```bash
 source .venv/bin/activate
-rocks0tool   --project ROCKS0-KERNEL-MVP-UI-0818   --kernel-tag 6.1.68-20-stable   --git https://github.com/radxa/kernel.git
+rocktool   --project ROCKS0-KERNEL-MVP-UI-0818   --kernel-tag 6.1.68-20-stable   --git https://github.com/radxa/kernel.git
 ``
 > Alternative (also works):  
 > `python -m host_tool.main --project ... --kernel-tag ... --git ...`
@@ -118,7 +118,7 @@ Your run should show a Rich panel similar to:
 
 ## Troubleshooting
 
-- **CLI not found (`rocks0tool`)**
+- **CLI not found (`rocktool`)**
   - Ensure venv is active: `source .venv/bin/activate`
   - Reinstall:  
     ``bash
@@ -126,12 +126,12 @@ Your run should show a Rich panel similar to:
     rm -rf rocks0_kernel_mvp_ui.egg-info
     pip install -e .
     ``
-  - Then check: `which rocks0tool`
+  - Then check: `which rocktool`
 
 - **“Got unexpected extra argument (init)”**
   - Phase I CLI takes **options only** (no subcommand). Use:
     ``bash
-    rocks0tool --project ... --kernel-tag ... --git ...
+    rocktool --project ... --kernel-tag ... --git ...
     ``
 
 - **Line wrapping / bad dashes**

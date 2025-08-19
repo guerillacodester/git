@@ -38,13 +38,13 @@ projects/<project>/
 ## Typical Usage
 **Safe default (fast, no build):**
 ```bash
-rocks0tool run -p <PROJECT>   -P kernel.fetch -P kernel.prepare -P kernel.build.debs
+rocktool run -p <PROJECT>   -P kernel.fetch -P kernel.prepare -P kernel.build.debs
 ```
 
 **Enable real build:**
 ```bash
 echo '{"dry_run": false}' > projects/<PROJECT>/state/build_mode.json
-rocks0tool run -p <PROJECT>   -P kernel.fetch -P kernel.prepare -P kernel.build.debs
+rocktool run -p <PROJECT>   -P kernel.fetch -P kernel.prepare -P kernel.build.debs
 ```
 
 ## Testing

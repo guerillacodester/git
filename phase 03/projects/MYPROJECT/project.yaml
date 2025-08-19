@@ -1,0 +1,9 @@
+project_name: MYPROJECT
+kernel_tag: 6.1.68-20-stable
+git_repo: 'https:/
+
+  github.com/radxa/kernel.git'
+folders:
+- logs
+- state
+- workspace

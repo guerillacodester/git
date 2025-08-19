@@ -1,0 +1,7 @@
+project_name: ROCKS0-MEDIUM
+kernel_tag: ''
+git_repo: https://github.com/git/git.git
+folders:
+- logs
+- state
+- workspace

@@ -4,10 +4,10 @@ Reference ID: ROCKS0-KERNEL-MVP-UI-0818-PHASE1
 Objective: bootstrap the host-side tool with a clean, modular scaffold.
 
 What was achieved:
-- Created a Python project with editable install (`rocks0tool` command now works).
+- Created a Python project with editable install (`rocktool` command now works).
 - Dependencies locked via requirements.txt.
 - setup.sh builds .venv, installs deps, and runs tests.
-- CLI (rocks0tool) initializes projects with --project --kernel-tag --git options.
+- CLI (rocktool) initializes projects with --project --kernel-tag --git options.
 - Creates projects/<project>/ with standard structure:
   • logs/ — build + error logs
   • state/ — runtime metadata
